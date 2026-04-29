@@ -124,7 +124,7 @@ public readonly struct ConsolePosition
     }
 
     /// <summary>
-    /// Wtites the specified string directly to a position.
+    /// Writes the specified string directly to a position.
     /// Text can be colored using a simple <see href="https://github.com/chubrik/XConsole#coloring">microsyntax</see>.
     /// </summary>
     /// <param name="value">
@@ -150,7 +150,7 @@ public readonly struct ConsolePosition
     }
 
     /// <summary>
-    /// Wtites the specified array of string values directly to a position.
+    /// Writes the specified array of string values directly to a position.
     /// Text can be colored using a simple <see href="https://github.com/chubrik/XConsole#coloring">microsyntax</see>.
     /// </summary>
     /// <param name="values">
@@ -179,7 +179,7 @@ public readonly struct ConsolePosition
     }
 
     /// <summary>
-    /// Wtites the specified set of string values directly to a position.
+    /// Writes the specified set of string values directly to a position.
     /// Text can be colored using a simple <see href="https://github.com/chubrik/XConsole#coloring">microsyntax</see>.
     /// </summary>
     /// <param name="values">

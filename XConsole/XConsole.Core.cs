@@ -30,7 +30,17 @@ public static partial class XConsole
     private static long _shiftTop = 0;
 
 #if DEBUG
-    private static readonly bool _isVsConsole; // The VS console has unexpected behavior on the right edge
+    /// <summary>
+    /// True when the host console uses VT-style deferred end-of-line wrap (DECAWM with pending-wrap
+    /// latch): writing a character to the last column leaves the cursor visually parked at
+    /// <c>BufferWidth - 1</c> instead of immediately advancing to the next line. The actual wrap is
+    /// deferred until the next character is written. This is the case under any VT-mode terminal —
+    /// Visual Studio’s debugger-hosted console (ConPTY), Windows Terminal, and most modern
+    /// emulators — and differs from the classic conhost behavior, which auto-advances the cursor on
+    /// the same write. Debug-only so Release builds do not perform the probe; exposed as
+    /// <c>internal</c> for diagnostics and future tests.
+    /// </summary>
+    internal static bool HasDeferredEolWrap { get; private set; }
 #endif
 
     static XConsole()
@@ -48,11 +58,14 @@ public static partial class XConsole
 #if DEBUG
             Console.CursorLeft = Console.BufferWidth - 1;
             Console.Write(' ');
-            _isVsConsole = Console.CursorLeft != 0;
+            HasDeferredEolWrap = Console.CursorLeft != 0;
             Console.SetCursorPosition(0, 0);
 #endif
         }
-        catch { }
+        catch (Exception exception)
+        {
+            Trace.TraceError($"Failed to initialize {nameof(XConsole)}. Exception: {exception}");
+        }
 
         SubscribeToShutdown();
     }

@@ -6,7 +6,13 @@ using System.Threading.Tasks;
 
 internal abstract class ConsoleAnimation : IConsoleAnimation
 {
-    protected static readonly Random Random = new();
+#if NET6_0_OR_GREATER
+    protected static Random Random => Random.Shared;
+#else
+    [ThreadStatic]
+    private static Random? _random;
+    protected static Random Random => _random ??= new();
+#endif
 
     private readonly CancellationTokenSource _cts;
     private readonly Task _task;
@@ -52,8 +58,14 @@ internal abstract class ConsoleAnimation : IConsoleAnimation
         return Position;
     }
 
+    private bool _disposed;
+
     public void Dispose()
     {
+        if (_disposed)
+            return;
+
+        _disposed = true;
         Stop();
         _task.Dispose();
         _cts.Dispose();

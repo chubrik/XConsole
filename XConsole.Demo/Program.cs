@@ -44,19 +44,19 @@ public static class Program
         var sysFolder = new DirectoryInfo(Environment.GetFolderPath(Environment.SpecialFolder.System));
         var files = sysFolder.GetFiles("*.exe");
         var fileIndex = 0;
-        var flleMaxIndex = Math.Min(100, files.Length) - 1;
+        var fileMaxIndex = Math.Min(100, files.Length) - 1;
         Console.Pin(() => ["m`This is pin!\n", $"g`Number of files: ", $"W`{fileIndex + 1}"]);
         var endPosList = new List<ConsolePosition>();
         var animations = new List<IConsoleAnimation>();
         var random = new Random();
 
-        for (; fileIndex <= flleMaxIndex; fileIndex++)
+        for (; fileIndex <= fileMaxIndex; fileIndex++)
         {
             await Task.Delay(50);
             var color = Color.FromArgb(random.Next(255), random.Next(255), random.Next(255));
             var bgColor = Color.FromArgb(random.Next(64), random.Next(64), random.Next(64));
             var endPos = Console.WriteLine(files[fileIndex].Name.Color(color).BgColor(bgColor) + ' ').End;
-            Console.Extras.TaskbarProgress(fileIndex, flleMaxIndex, TaskbarProgressLevel.Warning);
+            Console.Extras.TaskbarProgress(fileIndex, fileMaxIndex, TaskbarProgressLevel.Warning);
             endPosList.Add(endPos);
 
             if ((fileIndex - 2) % 10 == 0)
